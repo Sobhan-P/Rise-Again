@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Rise Again Web Technologies',
+  title: 'Privacy Policy',
   description:
     'How Rise Again Web Technologies collects, uses and protects the information you share with us through our website, ads and lead forms.',
   alternates: { canonical: 'https://www.riseagaintech.com/privacy' },

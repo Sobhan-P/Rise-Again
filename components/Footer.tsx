@@ -18,6 +18,7 @@ const companyLinks = [
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'About Us',  href: '/about' },
   { label: 'Contact',   href: '/contact' },
+  { label: 'Privacy Policy', href: '/privacy' },
 ];
 
 export default function Footer() {

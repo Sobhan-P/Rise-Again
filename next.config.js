@@ -5,6 +5,13 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   images: { remotePatterns: [] },
+  // Old ad links keep working (query strings such as utm_* are carried over).
+  async redirects() {
+    return [
+      { source: '/pawn-software', destination: '/risepledge/free-trial', permanent: true },
+      { source: '/pawn-software/pay', destination: '/risepledge/pay', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

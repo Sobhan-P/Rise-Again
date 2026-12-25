@@ -4,7 +4,7 @@ import { BUSINESS } from '@/lib/business';
 
 export const metadata: Metadata = {
   title: 'Shipping & Delivery Policy',
-  description: `How ${BUSINESS.name} delivers the Rise Again Gold Loan Software: online access, no physical shipping.`,
+  description: `How ${BUSINESS.name} delivers its software products, such as RisePledge: online access, no physical shipping.`,
   alternates: { canonical: 'https://www.riseagaintech.com/shipping-policy' },
 };
 
@@ -15,8 +15,8 @@ const sections: LegalSection[] = [
     title: 'Nothing is shipped',
     body: (
       <p>
-        The Rise Again Gold Loan Software is an online service. There is no physical product and nothing is sent by post or
-        courier, so there are no shipping charges. You use it on your mobile (Android app or browser) and computer.
+        Our software products, such as RisePledge, are online services. There is no physical product and nothing is sent by post
+        or courier, so there are no shipping charges. You use them on your mobile (app or browser) and computer.
       </p>
     ),
   },
@@ -24,8 +24,8 @@ const sections: LegalSection[] = [
     title: 'Free trial: instant',
     body: (
       <p>
-        When you register for the free trial, your shop account is created straight away. Your Shop ID and login details are shown
-        on screen, and you can start using the software immediately.
+        When you register for a free trial, your account is created straight away. For RisePledge, your Shop ID and login details
+        are shown on screen, and you can start using the software immediately.
       </p>
     ),
   },
@@ -34,12 +34,12 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>
-          Once your online payment succeeds, your shop&apos;s paid period is updated automatically, usually within a few minutes.
+          Once your online payment succeeds, your account&apos;s paid period is updated automatically, usually within a few minutes.
           Razorpay emails you a receipt.
         </li>
         <li>
           If your payment succeeded but your account does not show the new period within <strong>24 hours</strong>, contact us with
-          your Shop ID and payment ID and we will fix it.
+          your Shop ID (or account details) and payment ID and we will fix it.
         </li>
       </ul>
     ),

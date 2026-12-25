@@ -3,16 +3,16 @@ import Funnel from './Funnel';
 import { OFFER, inr } from '@/lib/offer';
 
 export const metadata: Metadata = {
-  title: 'Pawn Broker & Gold Loan Software — 30 Days Free Trial + Free Unlimited Training',
+  title: 'RisePledge: Pawn Broker & Gold Loan Software · 30 Days Free Trial + Free Training',
   description: `Run your pawn shop from your phone: pledges, interest, receipts, WhatsApp reminders and reports. 30 days free trial, free unlimited training, then ${inr(OFFER.firstPayment)} one-time and ${inr(OFFER.renewal)}/year hosting.`,
-  alternates: { canonical: 'https://www.riseagaintech.com/pawn-software' },
+  alternates: { canonical: 'https://www.riseagaintech.com/risepledge/free-trial' },
   openGraph: {
-    title: 'Pawn Broker & Gold Loan Software — 30 Days Free Trial',
+    title: 'RisePledge: Pawn Broker & Gold Loan Software · 30 Days Free Trial',
     description: 'அடகு கடை மென்பொருள் — 30 நாட்கள் இலவசம், இலவச பயிற்சி.',
-    url: 'https://www.riseagaintech.com/pawn-software',
+    url: 'https://www.riseagaintech.com/risepledge/free-trial',
   },
 };
 
-export default function PawnSoftwarePage() {
+export default function RisePledgeTrialPage() {
   return <Funnel />;
 }

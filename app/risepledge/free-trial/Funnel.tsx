@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import ProductMark from '@/components/ProductMark';
+import { RISEPLEDGE } from '@/lib/products';
 import { OFFER, inr } from '@/lib/offer';
 import { track } from '@/lib/pixel';
 
@@ -229,9 +231,9 @@ export default function Funnel() {
         <div className="absolute inset-0 dot-pattern opacity-10" />
         <div className="blob w-[28rem] h-[28rem] bg-yellow-300 -top-24 -right-24 opacity-20" />
         <header className="relative max-w-5xl mx-auto px-4 flex items-center justify-between mb-8 sm:mb-10">
-          <Link href="/" className="flex items-center gap-2 text-white">
-            <img src="/logo-round-icon.svg" alt="" className="w-9 h-9 rounded-full bg-white" />
-            <span className="font-extrabold leading-tight">Rise Again<span className="block text-[10px] font-semibold tracking-[0.2em] text-blue-100">WEB TECHNOLOGIES</span></span>
+          <Link href={RISEPLEDGE.href} className="flex items-center gap-2 text-white">
+            <ProductMark product={RISEPLEDGE} size="sm" />
+            <span className="font-extrabold leading-tight text-lg">{RISEPLEDGE.name}<span className="block text-[10px] font-semibold tracking-[0.15em] text-blue-100">BY RISE AGAIN WEB TECHNOLOGIES</span></span>
           </Link>
           <a href={OFFER.phoneHref} className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/30 px-4 py-2 text-sm font-bold text-white hover:bg-white/25">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
@@ -241,7 +243,7 @@ export default function Funnel() {
         </header>
         <div className="relative max-w-4xl mx-auto px-4 text-center text-white">
           <span className="inline-block rounded-full bg-white/15 border border-white/30 px-4 py-1.5 text-xs sm:text-sm font-bold tracking-wide uppercase">
-            Pawn Broker · Gold Loan Software
+            RisePledge · Pawn Broker &amp; Gold Loan Software
           </span>
 
           <h1 className="mt-5 font-black leading-[0.95] tracking-tight">
@@ -310,7 +312,7 @@ export default function Funnel() {
           <div className={step === 'video' ? '' : 'hidden'}>
             <div className="text-center mb-4">
               <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-                {form.name ? `${form.name.split(' ')[0]}, here's` : "Here's"} the Rise Again Gold Loan software
+                {form.name ? `${form.name.split(' ')[0]}, here's` : "Here's"} RisePledge
               </h2>
               <p className="text-sm text-slate-500">After the video, register for your free trial · வீடியோவிற்குப் பிறகு பதிவு செய்யுங்கள்</p>
             </div>
@@ -392,7 +394,7 @@ export default function Funnel() {
                   {taken && (
                     <div className="mt-2 flex flex-wrap gap-3 font-semibold">
                       {APP_URL && <a className="text-brand-600 underline" href={`${APP_URL}/login`}>Open the app</a>}
-                      <Link className="text-brand-600 underline" href="/pawn-software/pay">Pay now</Link>
+                      <Link className="text-brand-600 underline" href="/risepledge/pay">Pay now</Link>
                     </div>
                   )}
                 </div>
@@ -486,7 +488,7 @@ export default function Funnel() {
                 </p>
                 <p className="text-xs text-slate-500">
                   Ready to buy?{' '}
-                  <Link className="text-brand-600 underline" href={`/pawn-software/pay?shop=${result.shopCode}`}>Pay online</Link>. Your trial days are not lost: the paid year starts when the trial ends.
+                  <Link className="text-brand-600 underline" href={`/risepledge/pay?shop=${result.shopCode}`}>Pay online</Link>. Your trial days are not lost: the paid year starts when the trial ends.
                 </p>
               </div>
             </div>
@@ -499,7 +501,7 @@ export default function Funnel() {
             <a className="font-bold text-emerald-600" href={OFFER.whatsapp} target="_blank" rel="noreferrer">WhatsApp us</a>
           </div>
           <div>
-            Already registered? <Link className="font-bold text-brand-600" href="/pawn-software/pay">Pay now →</Link>
+            Already registered? <Link className="font-bold text-brand-600" href="/risepledge/pay">Pay now →</Link>
           </div>
         </div>
       </section>

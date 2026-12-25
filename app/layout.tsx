@@ -17,12 +17,15 @@ const siteUrl = 'https://www.riseagaintech.com';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Rise Again Web Technologies | Software & Web Development Company Nagercoil, Kanyakumari',
+    default: 'Rise Again Web Technologies | RisePledge Gold Loan Software & Custom Software, Nagercoil, Kanyakumari',
     template: '%s | Rise Again Web Technologies',
   },
   description:
-    'Rise Again Web Technologies — Nagercoil & Kanyakumari\'s #1 software development company. We build Finance Software, eCommerce Websites, POS Systems, Portfolio Websites, Hospital Management & Billing Software for businesses across Kanyakumari district and Tamil Nadu.',
+    'Rise Again Web Technologies, Nagercoil & Kanyakumari: makers of RisePledge, gold loan and pawn shop software, plus custom software and websites (eCommerce, POS, billing, clinic and more) for businesses across Tamil Nadu.',
   keywords: [
+    'RisePledge',
+    'gold loan software',
+    'pawn broker software',
     // Hyper-local — Kanyakumari district
     'software company Nagercoil',
     'web development Nagercoil',

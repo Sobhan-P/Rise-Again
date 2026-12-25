@@ -3,7 +3,7 @@ import Link from 'next/link';
 import CTA from '@/components/CTA';
 
 export const metadata: Metadata = {
-  title: 'Services | eCommerce, Finance Software, POS, Web Design — Nagercoil, Kanyakumari',
+  title: 'Custom Software & Websites | eCommerce, POS, Billing, Web Design — Nagercoil, Kanyakumari',
   description:
     'Web & software services in Nagercoil, Kanyakumari: eCommerce Websites, Finance Software, POS Systems, Portfolio Websites, Hospital Management, Billing Software, Gym Software. Serving all of Tamil Nadu & India.',
   alternates: { canonical: 'https://www.riseagaintech.com/services' },
@@ -171,13 +171,14 @@ export default function ServicesPage() {
       <section className="pt-32 pb-16 bg-gradient-hero relative overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-40" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="tag mb-6">Our Services</span>
+          <span className="tag mb-6">Custom Software</span>
           <h1 className="text-5xl md:text-6xl font-extrabold text-slate-900 mb-6">
-            Software Built for <span className="gradient-text">Every Industry</span>
+            Custom Software, <span className="gradient-text">Built for You</span>
           </h1>
           <p className="text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            We don&apos;t believe in one-size-fits-all. Every product we build is custom-designed
-            for your specific workflow, users, and business goals.
+            When a ready-made product doesn&apos;t fit, we design and build software around your
+            workflow, your users and your goals. Looking for ready-to-use software?{' '}
+            <Link href="/products" className="text-brand-600 font-semibold">See our products</Link>.
           </p>
         </div>
       </section>

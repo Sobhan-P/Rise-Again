@@ -2,24 +2,19 @@ import Link from 'next/link';
 import Logo from './Logo';
 import { legalLinks } from './LegalPage';
 import { BUSINESS, addressLines } from '@/lib/business';
+import { PRODUCTS } from '@/lib/products';
 
-const serviceLinks = [
-  { label: 'Finance Software',       href: '/services' },
-  { label: 'Billing Software',       href: '/services' },
-  { label: 'POS Systems',            href: '/services' },
-  { label: 'Hospital Management',    href: '/services' },
-  { label: 'Gym Software',           href: '/services' },
-  { label: 'Ecommerce Website',      href: '/services' },
-  { label: 'Portfolio Website',      href: '/services' },
-  { label: 'Custom Web Development', href: '/services' },
+const productLinks = [
+  ...PRODUCTS.map(p => ({ label: `${p.name}: ${p.category}`, href: p.href })),
+  { label: 'All products', href: '/products' },
+  { label: 'Pricing',      href: '/pricing' },
 ];
 
 const companyLinks = [
-  { label: 'Home',      href: '/' },
-  { label: 'Services',  href: '/services' },
-  { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Pricing',   href: '/pricing' },
-  { label: 'About Us',  href: '/about' },
+  { label: 'Home',            href: '/' },
+  { label: 'Custom Software', href: '/services' },
+  { label: 'Portfolio',       href: '/portfolio' },
+  { label: 'About Us',        href: '/about' },
   { label: 'Contact',   href: '/contact' },
 ];
 
@@ -33,8 +28,8 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Logo size="md" white />
             <p className="mt-5 text-sm leading-relaxed text-slate-400 max-w-xs">
-              Tamil Nadu&apos;s trusted software development company. We build world-class
-              custom software for businesses of all sizes.
+              Ready-to-use software products for Indian businesses, and custom software
+              when you need something of your own. Made in Tamil Nadu.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -71,9 +66,9 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-white font-bold mb-5 text-sm uppercase tracking-wider">Services</h3>
+            <h3 className="text-white font-bold mb-5 text-sm uppercase tracking-wider">Products</h3>
             <ul className="space-y-3">
-              {serviceLinks.map(l => (
+              {productLinks.map(l => (
                 <li key={l.label}>
                   <Link href={l.href} className="text-sm text-slate-400 hover:text-white transition-colors duration-200 hover:translate-x-1 inline-block">
                     {l.label}
@@ -131,10 +126,7 @@ export default function Footer() {
                 </span>
               </li>
               <li>
-                <div className="mt-2 px-3 py-2 rounded-lg bg-emerald-900/30 border border-emerald-700/30 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-xs text-emerald-400 font-medium">Available for new projects</span>
-                </div>
+                <div className="mt-2 text-xs text-slate-500">Support: {BUSINESS.hours}</div>
               </li>
             </ul>
           </div>

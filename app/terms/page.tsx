@@ -6,7 +6,7 @@ import { OFFER, inr } from '@/lib/offer';
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
-  description: `Terms for using the ${BUSINESS.name} website, the Rise Again Gold Loan Software and paying online.`,
+  description: `Terms for using the ${BUSINESS.name} website, our software products such as RisePledge, and paying online.`,
   alternates: { canonical: 'https://www.riseagaintech.com/terms' },
 };
 
@@ -29,8 +29,9 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>
-          <strong>Rise Again Gold Loan Software</strong>: online software for running a gold-loan / pawn shop, used on mobile
-          (Android app and browser) and computer. This is the only product that can be bought on this website.
+          <strong>Software products</strong>: ready-to-use online software, listed on our <Link href="/products">Products</Link>{' '}
+          page. Today this is <strong>RisePledge</strong>, software for running a gold-loan / pawn shop on mobile (Android app and
+          browser) and computer. More products may be added; these terms apply to each of them.
         </li>
         <li>
           <strong>Custom software and websites</strong>: these are priced and delivered under a separate written quotation or
@@ -43,11 +44,11 @@ const sections: LegalSection[] = [
     title: 'Free trial and prices',
     body: (
       <ul>
-        <li>A new shop gets a {OFFER.trialDays}-day free trial with every feature. No payment details are needed to start.</li>
+        <li>Each product&apos;s price is shown on its own page and on our <Link href="/pricing">Pricing</Link> page.</li>
         <li>
-          To continue after the trial, the shop pays {inr(OFFER.firstPayment)} once (software, setup, training and the first year of
-          hosting), then {inr(OFFER.renewal)} a year for hosting from the second year. Current prices are on our{' '}
-          <Link href="/pricing">Pricing</Link> page.
+          <strong>RisePledge</strong>: a new shop gets a {OFFER.trialDays}-day free trial with every feature, with no payment details
+          needed. To continue after the trial, the shop pays {inr(OFFER.firstPayment)} once (software, setup, training and the first
+          year of hosting), then {inr(OFFER.renewal)} a year for hosting from the second year.
         </li>
         <li>All prices are in Indian Rupees (INR) and include GST.</li>
         <li>Paying early never loses days: the paid year starts when the current trial or year ends.</li>

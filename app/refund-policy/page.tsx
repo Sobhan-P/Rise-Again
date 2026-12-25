@@ -6,7 +6,7 @@ import { OFFER, inr } from '@/lib/offer';
 
 export const metadata: Metadata = {
   title: 'Refund & Cancellation Policy',
-  description: `Refund and cancellation policy for payments made to ${BUSINESS.name} for the Rise Again Gold Loan Software.`,
+  description: `Refund and cancellation policy for payments made to ${BUSINESS.name} for its software products, including RisePledge.`,
   alternates: { canonical: 'https://www.riseagaintech.com/refund-policy' },
 };
 
@@ -17,8 +17,9 @@ const sections: LegalSection[] = [
     title: 'Try first, then pay',
     body: (
       <p>
-        Every shop gets a <strong>{OFFER.trialDays}-day free trial</strong> of the Rise Again Gold Loan Software with every feature,
-        free training, and no payment details needed. We give this so you can decide fully before you pay anything.
+        Our software products come with a free trial so you can decide fully before you pay anything. For example, every shop
+        gets a <strong>{OFFER.trialDays}-day free trial</strong> of RisePledge with every feature, free training, and no payment
+        details needed.
       </p>
     ),
   },
@@ -27,8 +28,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Because you can try everything free before paying, <strong>all payments are final and non-refundable</strong> once made.
-          This includes the one-time payment of {inr(OFFER.firstPayment)} and the yearly hosting payment of {inr(OFFER.renewal)}.
+          Because you can try everything free before paying, <strong>all payments for our software products are final and
+          non-refundable</strong> once made. For RisePledge, this includes the one-time payment of {inr(OFFER.firstPayment)} and the
+          yearly hosting payment of {inr(OFFER.renewal)}.
         </p>
         <p>This does not affect any refund that Indian law requires.</p>
       </>
@@ -59,7 +61,7 @@ const sections: LegalSection[] = [
       <p>
         If money was deducted but the payment failed, or you were charged twice for the same payment, the extra amount is refunded
         in full to the original payment method (UPI, card or bank account) within <strong>5 to 7 working days</strong> of us
-        confirming it. Send us the Razorpay payment ID or your bank statement entry, and your Shop ID. Your bank may take a few more
+        confirming it. Send us the Razorpay payment ID or your bank statement entry, and your account or Shop ID. Your bank may take a few more
         days to show the credit.
       </p>
     ),

@@ -82,7 +82,7 @@ export default function PayForm() {
       amount: order.amountPaise,
       currency: 'INR',
       name: 'Rise Again Web Technologies',
-      description: order.charge.kind === 'first' ? 'Gold Loan Software + 1 year hosting' : 'Yearly hosting renewal',
+      description: order.charge.kind === 'first' ? 'RisePledge + 1 year hosting' : 'RisePledge yearly hosting renewal',
       prefill: { name: order.ownerName, email: order.email, contact: `+91${order.mobile}` },
       notes: { shopCode },
       theme: { color: '#2563eb' },
@@ -134,7 +134,7 @@ export default function PayForm() {
         ) : !order ? (
           <form onSubmit={findShop} className="space-y-4">
             <div>
-              <h1 className="text-xl font-extrabold text-slate-900">Pay online</h1>
+              <h1 className="text-xl font-extrabold text-slate-900">Pay for RisePledge</h1>
               <p className="text-sm text-slate-500">Software purchase or yearly hosting / ஆன்லைனில் செலுத்துங்கள்</p>
             </div>
             <div>
@@ -151,7 +151,7 @@ export default function PayForm() {
             {error && <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3">{error}</p>}
             <button disabled={busy} className="btn-primary w-full justify-center py-4 text-base disabled:opacity-60">{busy ? 'Checking…' : 'Continue'}</button>
             <p className="text-xs text-slate-500 text-center">
-              Not registered yet? <Link href="/pawn-software" className="text-brand-600 underline">Start the free trial</Link>
+              Not registered yet? <Link href="/risepledge/free-trial" className="text-brand-600 underline">Start the free trial</Link>
             </p>
           </form>
         ) : (

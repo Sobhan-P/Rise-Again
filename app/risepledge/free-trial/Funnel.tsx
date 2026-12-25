@@ -14,7 +14,7 @@ const VIDEO = {
 };
 const SKIP_AFTER = 30; // seconds of video before "skip" appears
 
-type Step = 'lead' | 'video' | 'details' | 'code' | 'done';
+type Step = 'lead' | 'video' | 'details' | 'code' | 'done' | 'requested';
 
 const field =
   'w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100';
@@ -73,9 +73,9 @@ function Check() {
   );
 }
 
-function StepDots({ step }: { step: Step }) {
-  const idx = { lead: 0, video: 1, details: 2, code: 2, done: 3 }[step];
-  const names = ['Your number', 'Watch video', 'Register', 'Download'];
+function StepDots({ step, online }: { step: Step; online: boolean }) {
+  const idx = { lead: 0, video: 1, details: 2, code: 2, done: 3, requested: 3 }[step];
+  const names = ['Your number', 'Watch video', 'Register', online ? 'Download' : 'Done'];
   return (
     <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-5 text-[11px] sm:text-xs font-bold">
       {names.map((n, i) => (
@@ -93,7 +93,12 @@ function StepDots({ step }: { step: Step }) {
   );
 }
 
-export default function Funnel() {
+/**
+ * online: the website is connected to the app, so registering creates the shop
+ * straight away (WhatsApp code + password). Not connected: registering saves a
+ * request and the team calls to set the shop up.
+ */
+export default function Funnel({ online = true }: { online?: boolean }) {
   const utm = useUtm();
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -186,6 +191,12 @@ export default function Funnel() {
     setBusy(true);
     try {
       const d = await post('/api/register/start', { ...form, utm });
+      if (d.requested) {
+        setStep('requested');
+        track('CompleteRegistration', { content_name: 'Pawn broker software', value: OFFER.firstPayment, currency: 'INR' }, `req-${form.mobile}`);
+        scrollToCard();
+        return;
+      }
       setStep('code');
       setInfo(
         d.devOtp ? `Test mode — code: ${d.devOtp}` : `We sent a 6-digit code to WhatsApp ${form.mobile}. / உங்கள் WhatsApp-க்கு குறியீடு அனுப்பப்பட்டது.`
@@ -265,7 +276,7 @@ export default function Funnel() {
       {/* ===================== FUNNEL CARD ===================== */}
       <section className="relative -mt-32 sm:-mt-36 px-3 sm:px-4 pb-12">
         <div ref={cardRef} className={`scroll-mt-20 mx-auto bg-white rounded-3xl shadow-2xl shadow-brand-900/20 border border-slate-100 p-4 sm:p-8 transition-all ${wide ? 'max-w-4xl' : 'max-w-xl'}`}>
-          <StepDots step={step} />
+          <StepDots step={step} online={online} />
 
           {/* Step 1 — name + WhatsApp */}
           {step === 'lead' && (
@@ -399,7 +410,9 @@ export default function Funnel() {
                   )}
                 </div>
               )}
-              <button disabled={busy} className={bigBtn}>{busy ? 'Sending code…' : 'Send code on WhatsApp / குறியீடு அனுப்பு'}</button>
+              <button disabled={busy} className={bigBtn}>{online
+                  ? busy ? 'Sending code…' : 'Send code on WhatsApp / குறியீடு அனுப்பு'
+                  : busy ? 'Registering…' : 'Register for free trial / பதிவு செய்'}</button>
             </form>
           )}
 
@@ -443,6 +456,36 @@ export default function Funnel() {
                 </button>
               </div>
             </form>
+          )}
+
+          {/* Step 4 (app not connected) — registered; the team calls to set up the shop */}
+          {step === 'requested' && (
+            <div className="text-center">
+              <div className="w-16 h-16 mx-auto rounded-full bg-emerald-100 flex items-center justify-center">
+                <svg className="w-9 h-9 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h2 className="mt-3 text-2xl sm:text-3xl font-black text-slate-900">You are registered for the free trial!</h2>
+              <p className="text-slate-600">இலவச பயன்பாட்டிற்கு பதிவு செய்யப்பட்டது</p>
+
+              <div className="mt-5 text-left text-sm text-slate-700 space-y-3 rounded-2xl bg-yellow-50 border border-yellow-200 p-4">
+                <p>
+                  <b>📞 What happens next:</b> our team will call you on <b>+91 {form.mobile}</b> within 24 hours to set up {form.shopName || 'your shop'}, give you your Shop ID and login, and start your free training.
+                  <span className="block text-xs text-slate-500">24 மணி நேரத்தில் உங்களை அழைத்து கடையை அமைத்து, பயிற்சி தருவோம்.</span>
+                </p>
+                <p>
+                  <b>📅 Free trial:</b> {OFFER.trialDays} days from the day your shop is set up. After that {inr(OFFER.firstPayment)} one-time (includes first year hosting), then {inr(OFFER.renewal)}/year hosting.
+                </p>
+              </div>
+
+              <div className="mt-5 grid gap-3">
+                <a href={OFFER.whatsapp} target="_blank" rel="noreferrer" className={bigBtn}>
+                  Can&apos;t wait? WhatsApp us now
+                </a>
+                <a href={OFFER.phoneHref} className="btn-secondary justify-center py-3.5 text-base">Call {OFFER.phone}</a>
+              </div>
+            </div>
           )}
 
           {/* Step 4 — done: Shop ID + download */}

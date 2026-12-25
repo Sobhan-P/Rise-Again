@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import Funnel from './Funnel';
 import { OFFER, inr } from '@/lib/offer';
+import { saasConfigured } from '@/lib/saas';
+
+// Read the env on each request: the page changes when the app gets connected.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'RisePledge: Pawn Broker & Gold Loan Software · 30 Days Free Trial + Free Training',
@@ -14,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function RisePledgeTrialPage() {
-  return <Funnel />;
+  return <Funnel online={saasConfigured()} />;
 }

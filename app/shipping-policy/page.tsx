@@ -21,21 +21,21 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: 'Free trial: instant',
+    title: 'Free trial: within 24 hours',
     body: (
       <p>
-        When you register for a free trial, your account is created straight away. For RisePledge, your Shop ID and login details
-        are shown on screen, and you can start using the software immediately.
+        When you register for a free trial, we set up your account and send your RisePledge Shop ID and login details by WhatsApp or
+        phone, usually the same day and always within 24 hours. You can start using the software as soon as you have them.
       </p>
     ),
   },
   {
-    title: 'After payment: within minutes',
+    title: 'After payment: within 24 hours',
     body: (
       <ul>
         <li>
-          Once your online payment succeeds, your account&apos;s paid period is updated automatically, usually within a few minutes.
-          Razorpay emails you a receipt.
+          Once your online payment succeeds, Razorpay emails you a receipt. We set up your account, or extend its paid period, usually
+          the same day and always within 24 hours, and confirm it to you by WhatsApp or phone.
         </li>
         <li>
           If your payment succeeded but your account does not show the new period within <strong>24 hours</strong>, contact us with

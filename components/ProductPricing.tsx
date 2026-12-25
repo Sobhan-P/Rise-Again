@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Product } from '@/lib/products';
-import { inr } from '@/lib/offer';
+import { OFFER, inr } from '@/lib/offer';
+import { saasConfigured } from '@/lib/saas';
 
 /** The three-step price cards for one product: free trial, first payment, yearly renewal. */
 export default function ProductPricing({ product }: { product: Product }) {
@@ -56,10 +57,15 @@ export default function ProductPricing({ product }: { product: Product }) {
           <span className="text-slate-500"> {p.renewalLabel}</span>
         </div>
         <p className="mt-3 text-sm text-slate-600 flex-1">{p.renewalNote}</p>
-        {product.payHref && (
+        {/* Renewal needs the shop's record in the app; until it is connected, renewals are taken by phone. */}
+        {product.payHref && saasConfigured() ? (
           <Link href={product.payHref} className="btn-secondary mt-6 justify-center">
             Renew online
           </Link>
+        ) : (
+          <a href={OFFER.phoneHref} className="btn-secondary mt-6 justify-center">
+            Call {OFFER.phone} to renew
+          </a>
         )}
       </div>
     </div>

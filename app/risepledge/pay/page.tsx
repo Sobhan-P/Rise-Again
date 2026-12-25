@@ -2,8 +2,14 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import PayForm from './PayForm';
+import SimplePayForm from './SimplePayForm';
 import ProductMark from '@/components/ProductMark';
 import { RISEPLEDGE } from '@/lib/products';
+import { saasConfigured } from '@/lib/saas';
+import { razorpayConfigured } from '@/lib/razorpay';
+
+// Read the env on each request, so adding keys in Netlify takes effect without a code change.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Pay for RisePledge',
@@ -20,7 +26,8 @@ export default function PayPage() {
           <span className="text-xl font-black text-slate-900">{RISEPLEDGE.name}</span>
         </Link>
         <Suspense>
-          <PayForm />
+          {/* Connected to the app: pay by Shop ID. Not connected yet: the website takes the payment itself. */}
+          {saasConfigured() ? <PayForm /> : <SimplePayForm ready={razorpayConfigured()} />}
         </Suspense>
       </div>
     </div>

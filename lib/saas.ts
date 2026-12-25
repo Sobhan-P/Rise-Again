@@ -13,6 +13,14 @@ export class SaasError extends Error {
   }
 }
 
+/**
+ * Is the website connected to the app? When not, the free trial page saves a
+ * request for a call back and the pay page takes payments by itself.
+ */
+export function saasConfigured(): boolean {
+  return Boolean(process.env.SAAS_API_URL && process.env.SAAS_API_SECRET);
+}
+
 export function clientIp(req: NextRequest): string {
   return (
     req.headers.get('x-nf-client-connection-ip') ||

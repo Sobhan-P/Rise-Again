@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { BUSINESS, addressOneLine } from '@/lib/business';
 
 const contactInfo = [
   {
@@ -31,10 +32,10 @@ const contactInfo = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
     ),
-    label: 'Location',
-    value: 'Tamil Nadu, India',
-    href: '#',
-    sub: 'Serving all of Tamil Nadu',
+    label: 'Address',
+    value: BUSINESS.name,
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressOneLine)}`,
+    sub: `${addressOneLine} · GSTIN ${BUSINESS.gstin}`,
   },
 ];
 

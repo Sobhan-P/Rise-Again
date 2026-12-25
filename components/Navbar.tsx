@@ -8,6 +8,7 @@ const links = [
   { label: 'Home',      href: '/' },
   { label: 'Services',  href: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
+  { label: 'Pricing',   href: '/pricing' },
   { label: 'About',     href: '/about' },
   { label: 'Contact',   href: '/contact' },
 ];
@@ -24,6 +25,9 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => { setOpen(false); }, [path]);
+
+  // Ad landing pages have their own slim header: no menu to wander off through.
+  if (path?.startsWith('/pawn-software')) return null;
 
   return (
     <header

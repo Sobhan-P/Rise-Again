@@ -4,6 +4,7 @@ import Script from 'next/script';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import MetaPixel from '@/components/MetaPixel';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -89,10 +90,10 @@ const jsonLd = {
   email: 'contact@riseagaintech.com',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Nagercoil',
-    addressLocality: 'Nagercoil',
+    streetAddress: 'No. 245A, Jesus Reigns, Kuzhivilai, Kulappuram',
+    addressLocality: 'Methukummal',
     addressRegion: 'Tamil Nadu',
-    postalCode: '629001',
+    postalCode: '629172',
     addressCountry: 'IN',
   },
   geo: {
@@ -179,6 +180,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
+        <MetaPixel />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

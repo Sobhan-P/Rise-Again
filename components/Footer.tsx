@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Logo from './Logo';
+import { legalLinks } from './LegalPage';
+import { BUSINESS, addressLines } from '@/lib/business';
 
 const serviceLinks = [
   { label: 'Finance Software',       href: '/services' },
@@ -16,9 +18,9 @@ const companyLinks = [
   { label: 'Home',      href: '/' },
   { label: 'Services',  href: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
+  { label: 'Pricing',   href: '/pricing' },
   { label: 'About Us',  href: '/about' },
   { label: 'Contact',   href: '/contact' },
-  { label: 'Privacy Policy', href: '/privacy' },
 ];
 
 export default function Footer() {
@@ -120,7 +122,13 @@ export default function Footer() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                Tamil Nadu, India
+                <span>
+                  {BUSINESS.name}
+                  {addressLines.map((l) => (
+                    <span key={l} className="block">{l}</span>
+                  ))}
+                  <span className="block mt-1 text-slate-500">GSTIN: {BUSINESS.gstin}</span>
+                </span>
               </li>
               <li>
                 <div className="mt-2 px-3 py-2 rounded-lg bg-emerald-900/30 border border-emerald-700/30 flex items-center gap-2">
@@ -137,9 +145,13 @@ export default function Footer() {
           <p className="text-xs text-slate-500">
             © {new Date().getFullYear()} Rise Again Web Technologies. All rights reserved.
           </p>
-          <p className="text-xs text-slate-500">
-            Serving Tamil Nadu businesses 🇮🇳
-          </p>
+          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+            {legalLinks.map(l => (
+              <Link key={l.href} href={l.href} className="text-xs text-slate-500 hover:text-white transition-colors">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

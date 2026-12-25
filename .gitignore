@@ -18,3 +18,8 @@ out/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+/.next-*/
+
+# design work files and build caches (kept local)
+/poster/
+*.tsbuildinfo

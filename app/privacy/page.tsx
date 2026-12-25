@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import LegalPage, { BusinessContact, type LegalSection } from '@/components/LegalPage';
+import { BUSINESS } from '@/lib/business';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -7,15 +9,15 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.riseagaintech.com/privacy' },
 };
 
-const updated = '27 November 2026';
+const updated = '25 December 2026';
 
-const sections: { title: string; body: React.ReactNode }[] = [
+const sections: LegalSection[] = [
   {
     title: 'Who we are',
     body: (
       <p>
-        Rise Again Web Technologies (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a software and web development company based in
-        Nagercoil, Kanyakumari, Tamil Nadu, India. This policy explains how we handle the personal information you share
+        {BUSINESS.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a software and web development company based in
+        Kanniyakumari District, Tamil Nadu, India. This policy explains how we handle the personal information you share
         with us through our website (riseagaintech.com), our Facebook and Instagram ads and lead forms, phone calls and
         WhatsApp.
       </p>
@@ -34,6 +36,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
           <strong>Website usage data</strong>: our website uses Google Tag Manager and related analytics tools, which may
           set cookies and collect information such as pages visited, device and browser type, and approximate location.
           This helps us understand how visitors use the site.
+        </li>
+        <li>
+          <strong>Payment details</strong>: online payments are processed by Razorpay. We receive the payment ID, amount
+          and status, and your shop ID and mobile number. We never see or store your card, UPI PIN or net-banking details.
         </li>
       </ul>
     ),
@@ -54,7 +60,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         We do <strong>not</strong> sell, rent or trade your personal information. We share it only with service providers
-        that help us run our business (for example, our website hosting, database and email providers, and Meta when you
+        that help us run our business (for example, our website hosting, database and email providers, Razorpay for payments, and Meta when you
         submit a lead form on Facebook or Instagram), and only as needed for them to provide that service, or when required
         by law.
       </p>
@@ -99,44 +105,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: 'Contact us',
-    body: (
-      <p>
-        Rise Again Web Technologies, Nagercoil, Kanyakumari, Tamil Nadu, India
-        <br />
-        Phone: <a href="tel:+917530058236">+91 75300 58236</a>
-        <br />
-        Email: <a href="mailto:contact@riseagaintech.com">contact@riseagaintech.com</a>
-      </p>
-    ),
+    body: <BusinessContact />,
   },
 ];
 
 export default function PrivacyPage() {
-  return (
-    <>
-      <section className="pt-32 pb-12 bg-gradient-hero relative overflow-hidden">
-        <div className="absolute inset-0 dot-pattern opacity-40" />
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="tag mb-6">Legal</span>
-          <h1 className="text-5xl md:text-6xl font-extrabold text-slate-900 mb-4">
-            Privacy <span className="gradient-text">Policy</span>
-          </h1>
-          <p className="text-slate-500">Last updated: {updated}</p>
-        </div>
-      </section>
-
-      <section className="section bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          {sections.map((s) => (
-            <div key={s.title}>
-              <h2 className="text-2xl font-bold text-slate-900 mb-3">{s.title}</h2>
-              <div className="text-slate-600 leading-relaxed space-y-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_a]:text-brand-600 [&_a]:font-semibold [&_strong]:text-slate-800">
-                {s.body}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
-  );
+  return <LegalPage title="Privacy" highlight="Policy" updated={updated} sections={sections} />;
 }
